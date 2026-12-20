@@ -90,8 +90,8 @@ SKILLS = ['HTML', 'CSS', 'JavaScript', 'TypeScript', 'React', 'Next.js', 'Python
 
 def page():
     objects = ''.join(f'<a class="obj" href="#{k}" style="--x:{x};--y:{y};--w:{w};--d:{d}"><img src="media/obj-{k}.webp" alt="{label}"><span>{label}</span></a>' for k, x, y, w, d, label in OBJECTS)
-    title = 'Nicolás Rodríguez · Web developer'
-    desc = 'Websites, online stores, 3D product pages and AI tools. Portfolio of Nicolás Rodríguez, Medellín.'
+    title = 'Nicolás Rodríguez · Web, stores, 3D, apps and AI'
+    desc = 'Got something to sell? Websites, online stores, 3D, apps and AI by one developer in Medellín.'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -99,7 +99,7 @@ def page():
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <meta property="og:type" content="website"><meta property="og:url" content="{SITE}"><meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
-<meta property="og:image" content="{SITE}media/og.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="{SITE}media/og.jpg?v=2"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%232231c9'/%3E%3Ctext x='50' y='72' font-family='Arial' font-size='64' font-weight='900' fill='%23ffd23f' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -117,9 +117,9 @@ def page():
 
 <section class="hero">
   <div class="intro">
-    <h1>{t("Tú pones el negocio. Yo hago que venda en internet.", "You bring the business. I make it sell online.")}</h1>
-    <p>{t("Páginas web, tiendas WooCommerce y Shopify, productos en 3D y herramientas con IA. Desde Medellín.", "Websites, WooCommerce and Shopify stores, 3D product pages and AI tools. Based in Medellín.")}</p>
-    <div class="cta"><a class="btn" href="#demos">{t("Ver el trabajo", "See the work")}</a><a class="btn ghost" href="{FREELANCER}" target="_blank" rel="noopener">{t("Contrátame en Freelancer", "Hire me on Freelancer")}</a></div>
+    <h1>{t("¿Tienes algo que vender? Yo construyo <em>lo que hace que te lo compren.</em>", "Got something to sell? I build <em>what makes people buy it.</em>")}</h1>
+    <p>{t("Webs que enganchan, tiendas que cobran, productos en 3D que dan ganas de tocar, apps que hacen el trabajo pesado e IA que responde mientras duermes. <strong>No contratas cinco personas: me contratas a mí.</strong>", "Websites that hook, stores that get you paid, 3D products people want to grab, apps that do the heavy lifting and AI that answers while you sleep. <strong>You do not need five people. You need me.</strong>")}</p>
+    <div class="cta"><a class="btn" href="#demos">{t("Mira de lo que soy capaz", "See what I can do")}</a><a class="btn ghost" href="{FREELANCER}" target="_blank" rel="noopener">{t("Quiero el mío", "I want mine")}</a></div>
   </div>
   <div class="table" aria-label="Projects">{objects}</div>
 </section>
