@@ -1,0 +1,10 @@
+[
+ {"id":"hours","title":"Opening hours","keywords":"open close time schedule weekend holiday","answer":"We open Monday to Friday from 6:00 to 22:00, and weekends from 8:00 to 18:00."},
+ {"id":"prices","title":"Passes and prices","keywords":"price cost how much membership month day pass fee student","answer":"A day pass is $9, a monthly membership is $42 and students pay $34 a month."},
+ {"id":"beginners","title":"First visit","keywords":"beginner never climbed first time experience learn intro","answer":"No experience needed. Book the 45 minute intro session and we show you how to fall safely and read the route colours."},
+ {"id":"gear","title":"Shoes and gear","keywords":"rent shoes chalk harness equipment bring wear clothes","answer":"Climbing shoes rent for $3 and chalk bags for $1. Wear comfortable clothes that let you stretch."},
+ {"id":"kids","title":"Children","keywords":"kids child children age family son daughter youth","answer":"Children from age 6 can climb with an adult. Youth classes run on Tuesday and Thursday at 16:00."},
+ {"id":"freeze","title":"Pausing or cancelling","keywords":"cancel pause freeze stop refund membership injury","answer":"You can pause a membership for up to 60 days a year, or cancel with 7 days notice from your account."},
+ {"id":"where","title":"Location and parking","keywords":"where address location parking get there bike","answer":"We are on a fictional street in El Poblado, Medellín, with bike racks and free parking for two hours."},
+ {"id":"groups","title":"Groups and birthdays","keywords":"group birthday party company team event booking","answer":"Groups of 8 to 20 can book a two hour session with coaches. Ask for dates at least a week ahead."}
+]

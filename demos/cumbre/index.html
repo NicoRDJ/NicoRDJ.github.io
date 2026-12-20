@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cumbre Climbing · Ask us anything</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Figtree:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%A7%97%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <img class="wall" src="img/wall.webp" alt="" width="2400" height="1350">
+  <header><b>CUMBRE</b><span id="open-now"></span></header>
+  <main>
+    <section class="intro">
+      <h1>Ask before you climb.</h1>
+      <p>Answers straight from the gym's own FAQ, with the source shown. When it does not know, it passes you to a person.</p>
+      <h2>Grab a hold</h2>
+      <div id="topics"></div>
+    </section>
+    <section class="chat" aria-label="Chat with the assistant">
+      <div class="chat-head"><span class="avatar">C</span><div><strong>Cumbre assistant</strong><small>Replies instantly</small></div><button type="button" id="reset">Clear</button></div>
+      <div id="log" role="log" aria-live="polite"></div>
+      <div id="chips"></div>
+      <form id="ask"><input id="q" placeholder="Ask about prices, hours, gear…" autocomplete="off" aria-label="Your question"><button aria-label="Send"><svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"/></svg></button></form>
+    </section>
+  </main>
+  <footer>Concept demo. Cumbre is a fictional climbing gym.</footer>
+  <script src="search.js"></script><script src="app.js"></script>
+</body>
+</html>

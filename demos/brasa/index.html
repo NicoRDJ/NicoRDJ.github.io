@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Brasa · Table menu</title>
+  <meta name="description" content="Concept QR menu with photos, a live order and WhatsApp ordering.">
+  <link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Instrument+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20100%20100%27%3E%3Ctext%20y%3D%27.9em%27%20font-size%3D%2790%27%3E%F0%9F%94%A5%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="hero">
+    <img src="assets/fire.webp" alt="Meat over a wood fire">
+    <canvas id="embers" aria-hidden="true"></canvas>
+    <div>
+      <p class="chip">Table <b class="table-no">4</b> · Open until 23:00</p>
+      <h1>Brasa</h1>
+      <p class="sub">Everything here goes over the fire. Pick your dishes and send the order from your seat.</p>
+    </div>
+  </header>
+
+  <nav id="tabs" aria-label="Menu sections"><div id="cats"></div><label class="veg"><input type="checkbox" id="veg"><span>Vegetarian only</span></label></nav>
+
+  <main>
+    <div id="menu"></div>
+    <aside id="order" aria-labelledby="order-title">
+      <div class="order-head"><h2 id="order-title">Your order</h2><button type="button" id="hide-order">Close</button></div>
+      <ul id="cart"></ul>
+      <p class="total"><span>Total</span><b id="total">$0</b></p>
+      <label class="table">Table <input id="table" type="number" min="1" max="40" value="4"></label>
+      <a id="send" target="_blank" rel="noopener">Send order by WhatsApp</a>
+      <small>Concept demo. The restaurant and the phone number are fictional.</small>
+    </aside>
+  </main>
+
+  <button type="button" id="bar"><span id="bar-count">0 items</span><b>View order</b><span id="bar-total">$0</span></button>
+
+  <dialog id="dish">
+    <form method="dialog" id="dish-form">
+      <div class="photo"><img id="d-img" alt=""><button type="button" class="x" aria-label="Close">✕</button></div>
+      <div class="body">
+        <h2 id="d-name"></h2><p id="d-text"></p>
+        <fieldset id="d-options"></fieldset>
+        <label class="note">Note for the kitchen<input name="note" maxlength="60" placeholder="No onions, please"></label>
+        <div class="add-row">
+          <div class="stepper"><button type="button" data-step="-1" aria-label="One less">−</button><output id="d-qty">1</output><button type="button" data-step="1" aria-label="One more">+</button></div>
+          <button class="add" value="add"></button>
+        </div>
+      </div>
+    </form>
+  </dialog>
+  <p class="credit">Photos from Unsplash. Credits in <a href="assets/CREDITS.md">assets/CREDITS.md</a>.</p>
+  <script src="app.js"></script>
+</body>
+</html>

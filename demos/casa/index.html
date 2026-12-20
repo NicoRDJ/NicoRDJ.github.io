@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Casa Nube · 360° apartment tour (concept)</title>
+<meta name="description" content="Concept real estate page with a walkable 360° tour, day and night.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23b9694a'/%3E%3Cpath d='M8 20a5 5 0 0 1 3-9 6 6 0 0 1 11 1 4.5 4.5 0 0 1 1 8Z' fill='%23fff'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#">Casa Nube</a>
+  <nav><a href="#tour">360° tour</a><a href="#plan">Floor plan</a><a class="pill" href="#visit">Book a visit</a></nav>
+</header>
+
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Unit 802 · eighth floor</p>
+    <h1>Walk it before you see it.</h1>
+    <p>Stand in every room, switch from noon to night, and know the flat before you cross town.</p>
+    <a class="pill big" href="#tour">Start the tour</a>
+    <dl><div><dt>Area</dt><dd>72 m²</dd></div><div><dt>Bedrooms</dt><dd>2</dd></div><div><dt>Glazing</dt><dd>4.5 m</dd></div></dl>
+  </div>
+  <figure class="doll">
+    <img src="assets/doll.webp" width="2000" height="1400" alt="Cutaway model of the apartment">
+    <button style="left:32.8%;top:70.2%" data-go="living">Living room</button>
+    <button style="left:77.2%;top:48.7%" data-go="kitchen">Kitchen</button>
+    <button style="left:18.2%;top:40.2%" data-go="bedroom">Bedroom</button>
+    <button style="left:47.2%;top:25.7%" data-go="study">Study</button>
+  </figure>
+</section>
+
+<section class="tour" id="tour" aria-label="360 degree tour">
+  <div class="view" id="view" tabindex="0" aria-label="Panorama. Drag or use the arrow keys to look around.">
+    <canvas id="pano"></canvas>
+    <div id="spots"></div>
+    <p class="loading" id="loading">Loading the room…</p>
+    <div class="hud-top">
+      <h2 id="room-name">Living room</h2>
+      <p id="room-note"></p>
+    </div>
+    <div class="map" aria-hidden="true"><img src="assets/plan.webp" alt=""><i id="you"></i></div>
+    <div class="hud-bottom">
+      <div class="rooms" id="rooms" role="group" aria-label="Rooms"></div>
+      <div class="tools">
+        <div class="when" role="group" aria-label="Time of day"><button type="button" data-time="day" aria-pressed="true">☀ Day</button><button type="button" data-time="night" aria-pressed="false">☾ Night</button></div>
+        <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+        <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+        <button type="button" id="full" aria-label="Full screen">⤢</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="plan" id="plan">
+  <div>
+    <h2>Every square metre, on one page.</h2>
+    <ul id="areas">
+      <li><button type="button" data-go="living"><span>Living, dining and kitchen</span><b>44 m²</b></button></li>
+      <li><button type="button" data-go="bedroom"><span>Main bedroom</span><b>11 m²</b></button></li>
+      <li><button type="button" data-go="study"><span>Second bedroom or study</span><b>9 m²</b></button></li>
+      <li><div><span>Bathroom</span><b>8 m²</b></div></li>
+    </ul>
+    <p class="note">Tap a room to stand in it.</p>
+  </div>
+  <img src="assets/plan.webp" width="1600" height="1180" alt="Top view of the apartment" loading="lazy">
+</section>
+
+<section class="visit" id="visit">
+  <h2>Come and check the light yourself.</h2>
+  <form id="book">
+    <label>Name<input name="name" required autocomplete="name"></label>
+    <label>Day<input type="date" name="day" required></label>
+    <fieldset><legend>Time</legend>
+      <label><input type="radio" name="time" value="10:00" required><span>10:00</span></label>
+      <label><input type="radio" name="time" value="14:00"><span>14:00</span></label>
+      <label><input type="radio" name="time" value="18:00"><span>18:00</span></label>
+    </fieldset>
+    <button class="pill big" type="submit">Book the visit</button>
+    <p id="booked" role="status"></p>
+  </form>
+</section>
+
+<footer>Concept project. Casa Nube, the building and the unit are fictional; nothing is for sale and the form sends nothing.</footer>
+<script src="app.js"></script>
+</body>
+</html>

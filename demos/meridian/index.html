@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meridian No. 01 · Automatic watch</title>
+<meta name="description" content="Concept product page for a fictional watch maker: live dial, configurator and exploded view rendered in Blender.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%230c1428' stroke='%23c8a56a' stroke-width='3'/%3E%3Cpath d='M16 7v9l6 4' stroke='%23fff' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="mark" href="#top">MERIDIAN</a>
+  <nav aria-label="Sections"><a href="#inside">The movement</a><a href="#details">Details</a><a href="#build">Build yours</a></nav>
+  <a class="pill" href="#build">Reserve</a>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="hero-copy">
+    <p class="kicker">Automatic No. 01 · 500 numbered pieces</p>
+    <h1>Time, <em>taken</em> apart.</h1>
+    <p>A 40 mm automatic with a sunburst dial, a hand-stitched strap and nothing it does not need.</p>
+    <div class="row"><a class="btn gold" href="#build">Build yours · from $690</a><button class="btn" id="tick" aria-pressed="false">Hear it tick</button></div>
+    <p class="clock">Showing your time <output id="clock">--:--:--</output></p>
+  </div>
+  <div class="watch" data-watch role="img" aria-label="Meridian watch showing your local time"></div>
+</section>
+
+<section class="inside" id="inside">
+  <div class="pin">
+    <header><h2>Nothing hidden.</h2><p>Scroll to open the case.</p></header>
+    <canvas id="explode" role="img" aria-label="Exploded view of the watch"></canvas>
+    <ol id="layers">
+      <li><h3>Sapphire crystal</h3><p>Domed, scratch resistant, with a faint reflection.</p></li>
+      <li><h3>Bezel and hands</h3><p>Polished dauphine hands catch light from any angle.</p></li>
+      <li><h3>Dial</h3><p>Sunburst brushing with applied indices and a date at three.</p></li>
+      <li><h3>Calibre M1</h3><p>Wheels, balance and jewels on a brushed mainplate.</p></li>
+      <li><h3>Rotor and case</h3><p>Your wrist winds it through a half-moon rotor.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="details" id="details">
+  <h2 class="reveal">Look closer.</h2>
+  <figure class="wide reveal"><img loading="lazy" src="assets/renders/macro-movement.webp" width="1600" height="1200" alt="The movement, with brass wheels and ruby jewels"><figcaption><b>Calibre M1</b> 28,800 beats per hour, 42 hours of reserve.</figcaption></figure>
+  <figure class="reveal"><img loading="lazy" src="assets/renders/macro-crown.webp" width="1600" height="1200" alt="The knurled crown"><figcaption><b>Knurled crown</b> Screws down to 100 m.</figcaption></figure>
+  <figure class="reveal"><img loading="lazy" src="assets/renders/macro-dial.webp" width="1600" height="1200" alt="The sunburst dial and applied indices"><figcaption><b>Applied indices</b> Set one at a time.</figcaption></figure>
+  <div class="looks reveal">
+    <button data-look="steel,blue,brown"><img loading="lazy" src="assets/renders/hero-a.webp" alt=""><span>Harbour</span></button>
+    <button data-look="gold,silver,black"><img loading="lazy" src="assets/renders/hero-b.webp" alt=""><span>Opera</span></button>
+    <button data-look="steel,green,navy"><img loading="lazy" src="assets/renders/hero-c.webp" alt=""><span>Fieldwork</span></button>
+  </div>
+</section>
+
+<section class="build" id="build">
+  <div class="stage"><div class="watch" data-watch role="img" aria-label="Your configuration"></div></div>
+  <form id="form">
+    <h2>Build yours.</h2>
+    <fieldset data-opt="case"><legend>Case <b></b></legend></fieldset>
+    <fieldset data-opt="dial"><legend>Dial <b></b></legend></fieldset>
+    <fieldset data-opt="strap"><legend>Strap <b></b></legend></fieldset>
+    <div class="engrave">
+      <label for="engraving">Case-back engraving <small>free, up to 24 characters</small></label>
+      <input id="engraving" maxlength="24" placeholder="For the long way round" autocomplete="off">
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="57"/><circle cx="60" cy="60" r="40"/><path id="arc" d="M60 60m-47 0a47 47 0 1 0 94 0a47 47 0 1 0-94 0" fill="none"/><text><textPath href="#arc" startOffset="50%" id="engraved" text-anchor="middle">YOUR WORDS HERE</textPath></text><text x="60" y="64" text-anchor="middle" class="num">No. 01</text></svg>
+    </div>
+    <p class="total"><span>Total</span><output id="price">$690</output></p>
+    <button class="btn gold wide" type="submit">Reserve this watch</button>
+    <button class="btn wide" type="button" id="share">Copy a link to this build</button>
+  </form>
+</section>
+
+<section class="specs">
+  <dl><div><dt>Case</dt><dd>40 mm, 10.8 mm thick</dd></div><div><dt>Movement</dt><dd>Automatic M1, 42 h reserve</dd></div><div><dt>Crystal</dt><dd>Domed sapphire</dd></div><div><dt>Water resistance</dt><dd>100 m</dd></div><div><dt>Strap</dt><dd>20 mm calf leather</dd></div><div><dt>Warranty</dt><dd>Two years</dd></div></dl>
+</section>
+</main>
+
+<footer class="foot"><p class="mark">MERIDIAN</p><p>Concept project by Nicolás Rodríguez. The maker, watch, prices and specifications are fictional and nothing is for sale. Modelled and rendered in Blender.</p></footer>
+
+<dialog id="reserve" aria-labelledby="r-title">
+  <button class="x" data-close aria-label="Close">✕</button>
+  <form id="r-form">
+    <h2 id="r-title">Reserve your number</h2>
+    <p id="summary"></p>
+    <label>Name<input name="name" required autocomplete="off" placeholder="Alex Rivera"></label>
+    <label>Email<input name="email" type="email" required autocomplete="off" placeholder="alex@example.com"></label>
+    <p class="fine">Demo only: nothing you type leaves this page.</p>
+    <button class="btn gold wide">Confirm reservation</button>
+  </form>
+  <div id="r-done" hidden><p class="big" id="r-number"></p><p id="r-text"></p><button class="btn wide" data-close>Done</button></div>
+</dialog>
+<p class="toast" id="toast" role="status"></p>
+<script type="module" src="app.js"></script>
+</body>
+</html>
