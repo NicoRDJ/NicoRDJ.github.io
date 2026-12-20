@@ -1,32 +1,14 @@
 {
   "$schema": "https://playground.wordpress.net/blueprint-schema.json",
-  "landingPage": "/?post_type=product",
+  "landingPage": "/?product=huila-reserve",
   "login": true,
-  "preferredVersions": {
-    "php": "8.3",
-    "wp": "latest"
-  },
+  "preferredVersions": { "php": "8.3", "wp": "latest" },
   "steps": [
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "wordpress.org/plugins",
-        "slug": "woocommerce"
-      }
-    },
-    {
-      "step": "installPlugin",
-      "pluginData": {
-        "resource": "url",
-        "url": "https://nicordj.github.io/wp/chat-order.zip"
-      },
-      "options": {
-        "activate": true
-      }
-    },
-    {
-      "step": "runPHP",
-      "code": "<?php require '/wordpress/wp-content/plugins/chat-order/demo/seed.php'; require_once '/wordpress/wp-load.php'; update_option('woocommerce_onboarding_profile', array('skipped' => true)); delete_transient('_wc_activation_redirect');"
-    }
+    { "step": "installPlugin", "pluginData": { "resource": "wordpress.org/plugins", "slug": "woocommerce" } },
+    { "step": "installPlugin", "pluginData": { "resource": "url", "url": "https://nicordj.github.io/wp/chat-order.zip" }, "options": { "activate": true } },
+    { "step": "writeFile", "path": "/tmp/huila-reserve.png", "data": { "resource": "url", "url": "https://nicordj.github.io/wp/img/huila.png" } },
+    { "step": "writeFile", "path": "/tmp/narino-bright.png", "data": { "resource": "url", "url": "https://nicordj.github.io/wp/img/narino.png" } },
+    { "step": "writeFile", "path": "/tmp/sierra-nevada.png", "data": { "resource": "url", "url": "https://nicordj.github.io/wp/img/sierra.png" } },
+    { "step": "runPHP", "code": "<?php require '/wordpress/wp-content/plugins/chat-order/demo/seed.php'; require_once ABSPATH . 'wp-admin/includes/image.php'; foreach ( wc_get_products( array( 'limit' => 3 ) ) as $p ) { $file = '/tmp/' . $p->get_slug() . '.png'; if ( ! file_exists( $file ) ) { continue; } $up = wp_upload_bits( basename( $file ), null, file_get_contents( $file ) ); $id = wp_insert_attachment( array( 'post_mime_type' => 'image/png', 'post_title' => $p->get_name(), 'post_status' => 'inherit' ), $up['file'] ); wp_update_attachment_metadata( $id, wp_generate_attachment_metadata( $id, $up['file'] ) ); $p->set_image_id( $id ); $p->set_short_description( 'Fictional coffee. Press the WhatsApp button to see the order message.' ); $p->save(); } update_option( 'blogname', 'Coffee demo' ); update_option( 'woocommerce_onboarding_profile', array( 'skipped' => true ) ); delete_transient( '_wc_activation_redirect' );" }
   ]
 }
